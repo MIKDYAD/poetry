@@ -1,0 +1,298 @@
+/* =====================================================================
+   MIKDYAD — этап 1.1
+   1. графика не иллюстрирует текст
+   2. у каждого стиха своё лицо (сид из текста); названий и дат нет
+   3. свет появляется при касании
+   4. фон почти чёрный
+   5. металл — оттиск, не хром
+   6. цвет существует только во вторжении
+   ===================================================================== */
+
+/* ---------- Шрифты: локально, без CDN, кириллица + латиница ---------- */
+@font-face{font-family:"Old Standard TT";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/ost-400-53.woff2") format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:"Old Standard TT";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/ost-400-71.woff2") format("woff2");
+  unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;}
+@font-face{font-family:"Old Standard TT";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/ost-400-170.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Old Standard TT";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/ost-400-194.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Old Standard TT";font-style:normal;font-weight:700;font-display:swap;
+  src:url("fonts/ost-700-53.woff2") format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:"Old Standard TT";font-style:normal;font-weight:700;font-display:swap;
+  src:url("fonts/ost-700-71.woff2") format("woff2");
+  unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;}
+@font-face{font-family:"Old Standard TT";font-style:normal;font-weight:700;font-display:swap;
+  src:url("fonts/ost-700-170.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Old Standard TT";font-style:normal;font-weight:700;font-display:swap;
+  src:url("fonts/ost-700-194.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Plex Mono";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/plexmono-400-53.woff2") format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:"Plex Mono";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/plexmono-400-71.woff2") format("woff2");
+  unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;}
+@font-face{font-family:"Plex Mono";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/plexmono-400-170.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Plex Mono";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/plexmono-400-194.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+
+/* ---------- Основа ---------- */
+:root{
+  --ink:#070809;
+  --paper:#e8e7e4;
+  --graphite:#8b8f93;
+  --silver:#cfd3d6;
+  --col: 31rem;
+}
+
+*{box-sizing:border-box;}
+html,body{ height:100%; }
+body{
+  margin:0;
+  overflow:hidden;
+  background:var(--ink);
+  color:var(--paper);
+  font-family:"Old Standard TT", Georgia, "Times New Roman", serif;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior:none;
+}
+
+/* ---------- Поле (шейдер) ---------- */
+#field{
+  position:fixed; inset:0;
+  width:100%; height:100%;
+  display:block; z-index:0;
+  background:var(--ink);
+}
+
+/* Скрайб: мотивы с картин — рука, схемы, рваные формы, цветные акценты */
+#scrawl{
+  position:fixed; inset:0;
+  width:100%; height:100%;
+  display:block; z-index:4;          /* над текстом, но screen — буквы остаются ярче */
+  mix-blend-mode:screen;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 1.4s ease;
+  will-change:transform;
+}
+#scrawl.on{ opacity:1; }
+
+/* Зерно поверх всего */
+#grain{
+  position:fixed; inset:-50%; z-index:2; pointer-events:none;
+  opacity:.42; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'>\
+<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/>\
+<feColorMatrix type='saturate' values='0'/></filter>\
+<rect width='160' height='160' filter='url(%23n)' opacity='0.55'/></svg>");
+  background-size:160px 160px;
+  animation:grain 6s steps(6) infinite;
+}
+@keyframes grain{
+  0%{transform:translate3d(0,0,0)}
+  16%{transform:translate3d(-2%,1%,0)}
+  33%{transform:translate3d(1%,-2%,0)}
+  50%{transform:translate3d(-1%,2%,0)}
+  66%{transform:translate3d(2%,1%,0)}
+  83%{transform:translate3d(-2%,-1%,0)}
+  100%{transform:translate3d(0,0,0)}
+}
+
+/* ---------- Вторжение (аналоговый кадр) ---------- */
+#burst{
+  position:fixed; inset:0; z-index:30;
+  width:100vw; height:100vh; height:100dvh;
+  display:none; pointer-events:none;
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+  background:#000;
+}
+#burst.on{ display:block; }
+
+/* ---------- Шапка ---------- */
+.masthead{
+  position:fixed; top:0; left:0; z-index:5;
+  display:flex; flex-direction:column; gap:.35rem;
+  padding:clamp(1rem,2.2vw,2rem) clamp(1rem,3vw,2.6rem);
+  font-family:"Plex Mono", ui-monospace, Menlo, monospace;
+  pointer-events:none;
+  mix-blend-mode:screen;
+}
+.mark{
+  font-size:.72rem; letter-spacing:.42em; text-transform:uppercase;
+  background:linear-gradient(100deg,#4a4e52 0%,#9aa0a5 18%,#f4f6f7 34%,#8d9296 46%,#e6e9ea 58%,#54585c 78%,#a8adb1 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation:foil 14s linear infinite;
+}
+.mark-name{
+  font-size:.6rem; letter-spacing:.24em; color:var(--graphite); opacity:.85;
+}
+@keyframes foil{
+  0%{background-position:0% 50%}
+  100%{background-position:220% 50%}
+}
+
+/* ---------- Счётчик ---------- */
+.counter{
+  position:fixed; top:clamp(1rem,2.2vw,2rem); right:clamp(1rem,3vw,2.6rem); z-index:5;
+  font-family:"Plex Mono", ui-monospace, monospace;
+  font-size:.64rem; letter-spacing:.26em;
+  color:var(--graphite); opacity:.75;
+  pointer-events:none;
+}
+
+/* ---------- Стих: один на экран, скролл внутри ---------- */
+#stage{ position:fixed; inset:0; z-index:3; }
+
+.poem{ position:absolute; inset:0; }
+
+/* затемнение под текстом: текст читаем всегда */
+.poem::before{
+  content:"";
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(120% 70% at 50% 50%, rgba(5,6,7,.80) 0%, rgba(5,6,7,.42) 42%, rgba(5,6,7,0) 72%),
+    linear-gradient(180deg, rgba(5,6,7,.32), rgba(5,6,7,0) 20%, rgba(5,6,7,0) 80%, rgba(5,6,7,.32));
+}
+
+.poem__scroll{
+  position:absolute; inset:0; z-index:1;
+  overflow-y:auto; overflow-x:hidden;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  display:flex;
+  scrollbar-width:thin; scrollbar-color:#3d4145 transparent;
+}
+.poem__scroll::-webkit-scrollbar{ width:3px; }
+.poem__scroll::-webkit-scrollbar-thumb{ background:#4a4e52; }
+.poem__scroll:focus{ outline:none; }
+
+.poem__body{
+  margin:auto;
+  width:100%; max-width:var(--col);
+  padding:clamp(4.5rem,12vh,7.5rem) clamp(1.1rem,5vw,4rem) clamp(7rem,20vh,11rem);
+}
+
+.stanza{
+  margin:0 0 1.15em;
+  white-space:pre-wrap;
+  font-size:clamp(1rem,1.05vw + .72rem,1.32rem);
+  line-height:1.52;
+  letter-spacing:.012em;
+  text-shadow:0 0 26px rgba(0,0,0,.9);
+  opacity:0; transform:translateY(8px);
+  transition:opacity .9s ease, transform .9s ease;
+}
+.stanza.in{ opacity:1; transform:none; }
+
+/* ---------- Кнопка-затвор: дальше ---------- */
+.next{
+  position:fixed; right:clamp(1rem,3vw,2.4rem); bottom:clamp(1rem,3vw,2.4rem); z-index:7;
+  display:flex; flex-direction:column; align-items:center; gap:.5rem;
+  padding:0; margin:0; background:none; border:0; cursor:pointer;
+  font-family:"Plex Mono", ui-monospace, monospace; color:var(--graphite);
+  -webkit-tap-highlight-color:transparent;
+}
+.next__plate{
+  display:flex; align-items:center; justify-content:center;
+  width:58px; height:58px;
+  background:linear-gradient(118deg,#15171a 0%,#4d5257 28%,#e3e7ea 46%,#7d8287 56%,#24272a 74%,#9aa0a5 100%);
+  box-shadow:inset 0 0 0 1px rgba(220,226,230,.28), 0 0 0 1px rgba(0,0,0,.8), 0 10px 34px rgba(0,0,0,.6);
+  clip-path:polygon(0 0, 100% 0, 100% 78%, 78% 100%, 0 100%);
+  transition:filter .35s ease, transform .15s steps(2);
+}
+.next__slot{
+  display:block; width:26px; height:2px; background:#e9edf0;
+  box-shadow:0 0 10px rgba(230,240,255,.6);
+  transition:transform .3s cubic-bezier(.2,.9,.2,1), box-shadow .3s ease;
+}
+.next:hover .next__plate, .next:focus-visible .next__plate{
+  filter:brightness(1.4) contrast(1.1);
+}
+.next:hover .next__slot, .next:focus-visible .next__slot{
+  transform:scaleX(1.35) scaleY(3.5);
+  box-shadow:0 0 26px rgba(235,245,255,.9);
+}
+.next:active .next__plate{ transform:translateY(1px); }
+.next:focus-visible{ outline:none; }
+.next__label{
+  font-size:.58rem; letter-spacing:.24em; text-transform:uppercase; opacity:.7;
+}
+
+/* ---------- Подсказка ---------- */
+.hint{
+  position:fixed; left:clamp(1rem,3vw,2.4rem); bottom:clamp(1rem,3vw,2.4rem); z-index:5;
+  margin:0;
+  font-family:"Plex Mono", ui-monospace, monospace;
+  font-size:.56rem; letter-spacing:.22em; text-transform:uppercase;
+  color:#555a5f; pointer-events:none;
+}
+
+/* ---------- Звук ---------- */
+.sound{
+  position:fixed; left:clamp(1rem,3vw,2.4rem);
+  bottom:calc(clamp(1rem,3vw,2.4rem) + 1.15rem);
+  z-index:6;
+  margin:0; padding:.34rem .5rem;
+  font-family:"Plex Mono", ui-monospace, monospace;
+  font-size:.52rem; letter-spacing:.2em; text-transform:uppercase; line-height:1;
+  color:#8a8f93;
+  background:rgba(8,9,10,.4);
+  border:1px solid rgba(232,231,228,.16);
+  border-radius:0;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:color .2s ease, border-color .2s ease, background .2s ease;
+}
+.sound:hover, .sound:focus-visible{ color:#e8e7e4; border-color:rgba(232,231,228,.5); outline:none; }
+.sound.off{ color:#4b4f53; border-color:rgba(232,231,228,.07); }
+
+/* ---------- Рама: как поля картин ---------- */
+body::after{
+  content:"";
+  position:fixed; z-index:8; pointer-events:none;
+  inset:clamp(8px,1.1vw,16px);
+  border:1px solid rgba(232,231,228,.09);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.4);
+}
+body::before{
+  content:"";
+  position:fixed; z-index:8; pointer-events:none;
+  inset:clamp(8px,1.1vw,16px);
+  background:
+    linear-gradient(#e8e7e4,#e8e7e4) left top / 14px 1px no-repeat,
+    linear-gradient(#e8e7e4,#e8e7e4) left top / 1px 14px no-repeat,
+    linear-gradient(#e8e7e4,#e8e7e4) right bottom / 14px 1px no-repeat,
+    linear-gradient(#e8e7e4,#e8e7e4) right bottom / 1px 14px no-repeat;
+  opacity:.35;
+}
+
+/* ---------- Доступность ---------- */
+@media (prefers-reduced-motion: reduce){
+  #grain{ animation:none; }
+  .mark{ animation:none; }
+  .stanza{ opacity:1; transform:none; transition:none; }
+  .next__plate, .next__slot{ transition:none; }
+  #scrawl{ opacity:1; transition:none; }
+}
+
+/* ---------- Узкие экраны ---------- */
+@media (max-width:560px){
+  :root{ --col: 100%; }
+  .poem__body{ padding-top:clamp(4.5rem,14vh,7rem); padding-bottom:clamp(7rem,24vh,12rem); }
+  .hint{ display:none; }
+  .next__plate{ width:54px; height:54px; }
+}

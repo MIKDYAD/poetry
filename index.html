@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru" data-mikdyad="1.4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Михаил Дядченко — стихи</title>
+<meta name="description" content="MIKDYAD — стихи. Почти чёрное, серебро, скрайб, вторжения.">
+<meta name="theme-color" content="#070809">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="field" aria-hidden="true"></canvas>
+<canvas id="scrawl" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+<canvas id="burst" aria-hidden="true"></canvas>
+
+<header class="masthead">
+  <span class="mark">MIKDYAD</span>
+  <span class="mark-name">Михаил Дядченко</span>
+</header>
+
+<div id="counter" class="counter" aria-hidden="true">01 / —</div>
+
+<main id="stage" aria-label="Стихи"></main>
+
+<p class="hint" aria-hidden="true">клик — вторжение</p>
+
+<button id="sound" class="sound" type="button" aria-label="Звук" aria-pressed="true">звук вкл</button>
+
+<button id="next" class="next" type="button" aria-label="Следующее стихотворение">
+  <span class="next__plate" aria-hidden="true"><span class="next__slot"></span></span>
+  <span class="next__label" aria-hidden="true">дальше</span>
+</button>
+
+<script src="poems.js"></script>
+<script src="main.js"></script>
+<!-- build 1.4 -->
+</body>
+</html>
